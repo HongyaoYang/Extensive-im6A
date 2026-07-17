@@ -1,0 +1,29 @@
+# Dataset
+all_dataset/
+data/
+datasets/
+
+# Output
+all_output/
+results/
+checkpoints/
+
+# Models
+*.pt
+*.pth
+*.ckpt
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+*.out
+*.err
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+

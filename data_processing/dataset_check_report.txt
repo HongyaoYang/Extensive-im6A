@@ -1,0 +1,76 @@
+nohup: ignoring input
+Checking classification datasets
+Working directory: /gpfs/work/bio/hongyaoyang23/im6A/code/data_processing
+DATA_ROOT: /gpfs/work/bio/hongyaoyang23/im6A/all_dataset/classification_dataset
+==========================================================================================
+Dataset: DART_seq
+Path: ../../all_dataset/classification_dataset/DART_seq
+------------------------------------------------------------------------------------------
+Split: train
+Sequence file: ../../all_dataset/classification_dataset/DART_seq/train_seq.fasta
+Label file:    ../../all_dataset/classification_dataset/DART_seq/train_label_trans.fasta
+Sequence records: 100000
+Label records:    100000
+Common IDs:        100000
+Seq-only IDs:      0
+Label-only IDs:    0
+
+Sequence length:
+  min=15000, max=15000, mean=15000.00
+  length distribution: {15000: 100000}
+Label length:
+  min=15000, max=15000, mean=15000.00
+  length distribution: {15000: 100000}
+
+Same seq/label length among common IDs: 100000/100000
+Valid middle labels 0/1: 100000/100000
+Middle label counts: {'0': 19518, '1': 80482}
+
+Sequence base counts: {'T': 425420459, 'G': 341725369, 'A': 401585888, 'C': 331026954, 'N': 241330}
+Label character counts: {'0': 1499919518, '1': 80482}
+------------------------------------------------------------------------------------------
+Split: valid
+Sequence file: ../../all_dataset/classification_dataset/DART_seq/valid_seq.fasta
+Label file:    ../../all_dataset/classification_dataset/DART_seq/valid_label_trans.fasta
+Sequence records: 34749
+Label records:    34749
+Common IDs:        34749
+Seq-only IDs:      0
+Label-only IDs:    0
+
+Sequence length:
+  min=15000, max=15000, mean=15000.00
+  length distribution: {15000: 34749}
+Label length:
+  min=15000, max=15000, mean=15000.00
+  length distribution: {15000: 34749}
+
+Same seq/label length among common IDs: 34749/34749
+Valid middle labels 0/1: 34749/34749
+Middle label counts: {'1': 28008, '0': 6741}
+
+Sequence base counts: {'C': 115129752, 'A': 139452878, 'G': 118782011, 'T': 147806180, 'N': 64179}
+Label character counts: {'0': 521206992, '1': 28008}
+------------------------------------------------------------------------------------------
+Split: test
+Sequence file: ../../all_dataset/classification_dataset/DART_seq/test_seq.fasta
+Label file:    ../../all_dataset/classification_dataset/DART_seq/test_label_trans.fasta
+Sequence records: 34750
+Label records:    34750
+Common IDs:        34750
+Seq-only IDs:      0
+Label-only IDs:    0
+
+Sequence length:
+  min=15000, max=15000, mean=15000.00
+  length distribution: {15000: 34750}
+Label length:
+  min=15000, max=15000, mean=15000.00
+  length distribution: {15000: 34750}
+
+Same seq/label length among common IDs: 34750/34750
+Valid middle labels 0/1: 34750/34750
+Middle label counts: {'0': 6857, '1': 27893}
+
+Sequence base counts: {'A': 139610160, 'T': 147864378, 'G': 118683083, 'C': 115033542, 'N': 58837}
+Label character counts: {'0': 521222107, '1': 27893}
