@@ -1,30 +1,18 @@
 # iM6A: Sequence-based m6A Prediction
 
-A PyTorch research workflow for investigating m6A prediction across sequencing technologies, including binary classification, regression of the observed modification proportion, and HPC cross-technology testing.
+![Framework: PyTorch](https://img.shields.io/badge/Framework-PyTorch-254463?style=flat-square) ![Technologies: 10](https://img.shields.io/badge/Technologies-10-08776F?style=flat-square) ![Tasks: Classification + regression](https://img.shields.io/badge/Tasks-Classification%20%2B%20regression-525968?style=flat-square)
+
+Can a sequence model trained on one assay predict m6A sites measured by another? We test two distinct targets: **whether a site is positive** and **what fraction is modified**. The first is a classification task; the second uses observed counts to estimate a proportion.
+
+Read each heatmap by row to follow one trained model across assays. The diagonal shows same-assay performance. The other cells measure transfer, which can also reflect differences in coverage and labelling.
+
+[Classification](#cross-technology-classification) · [Regression](#cross-technology-regression) · [Run](#running-the-code) · [Reference](#reference)
 
 > This is a research implementation based on the iM6A architecture; it should not be assumed to reproduce every detail of the original study.
 
-## Overview
-
-```text
-Sequence + labels → preprocessing → one-hot encoding → dilated residual CNN
-                                                   ├─ Classification: P(positive)
-                                                   └─ Regression: predicted proportion
-                                  → within-technology and cross-technology tests
-```
-
-The model uses 15,000-nucleotide sequences encoded as four channels; unknown bases are encoded as zeros. A 1D convolution projects the sequence into 32 channels, followed by residual blocks with dilation rates 1, 4, 10 and 20. The central position is passed to a task-specific output head.
-
-| Task | Target and output | Evaluation |
-|---|---|---|
-| Classification | Central binary label; two-class softmax probability | AUROC, average precision (AUPRC), accuracy, MCC |
-| Regression | Observed proportion `y/m`; sigmoid output | Spearman correlation, MSE, R², cross-entropy and KL divergence |
-
-For classification, accuracy and MCC use a 0.5 probability threshold. Regression labels contain counts `y,m`, with `0 ≤ y ≤ m` and `m > 0`; the regression code trains with a count-weighted binomial negative log-likelihood. The example training scripts use Adam, batch size 32 and 20 epochs, selecting classification checkpoints by validation AUROC and regression checkpoints by validation R². Check individual scripts for their precise settings and paths.
-
 ## Cross-technology classification
 
-Pretrained models were evaluated on test sets from ten technologies on HPC. Rows represent the training technology; columns represent the test technology. Diagonal cells are same-technology tests, while off-diagonal cells represent cross-technology tests. Each cell is rounded to two decimal places.
+Pretrained models were evaluated on test sets from ten technologies on HPC. Each cell is rounded to two decimal places.
 
 ![Classification cross-test AUROC and AUPRC](figures/cross_test_performance.png)
 
@@ -42,10 +30,28 @@ The regression heatmaps compare predicted proportions with observed `y/m` values
 
 The recorded regression evaluation also includes R², cross-entropy and KL divergence. R² can be negative when predictions perform worse than the test-set mean baseline; its scale is sensitive to target variance. Low MSE alone does not establish good ranking or calibration, particularly when the target distribution is concentrated near zero.
 
+## Architecture and training
+
+```text
+Sequence + labels → preprocessing → one-hot encoding → dilated residual CNN
+                                                   ├─ Classification: P(positive)
+                                                   └─ Regression: predicted proportion
+                                  → within-technology and cross-technology tests
+```
+
+The model uses 15,000-nucleotide sequences encoded as four channels; unknown bases are encoded as zeros. A 1D convolution projects the sequence into 32 channels, followed by residual blocks with dilation rates 1, 4, 10 and 20. The central position is passed to a task-specific output head.
+
+| Task | Target and output | Evaluation |
+|---|---|---|
+| Classification | Central binary label; two-class softmax probability | AUROC, average precision (AUPRC), accuracy, MCC |
+| Regression | Observed proportion `y/m`; sigmoid output | Spearman correlation, MSE, R², cross-entropy and KL divergence |
+
+For classification, accuracy and MCC use a 0.5 probability threshold. Regression labels contain counts `y,m`, with `0 ≤ y ≤ m` and `m > 0`; the regression code trains with a count-weighted binomial negative log-likelihood. The example training scripts use Adam, batch size 32 and 20 epochs, selecting classification checkpoints by validation AUROC and regression checkpoints by validation R². Check individual scripts for their precise settings and paths.
+
 ## Repository structure
 
 ```text
-im6A/
+Extensive-im6A/
 ├── im6a.py                     # Classification training example
 ├── run_im6a.slurm              # Example HPC launcher
 ├── data_processing/            # Label conversion and dataset checks
