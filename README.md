@@ -1,6 +1,6 @@
 # iM6A: Sequence-based m6A Prediction
 
-![Framework: PyTorch](https://img.shields.io/badge/Framework-PyTorch-254463?style=flat-square) ![Technologies: 10](https://img.shields.io/badge/Technologies-10-08776F?style=flat-square) ![Tasks: Classification + regression](https://img.shields.io/badge/Tasks-Classification%20%2B%20regression-525968?style=flat-square)
+[![Framework: PyTorch](https://img.shields.io/badge/Framework-PyTorch-254463?style=flat-square)](im6a.py) [![Technologies: 10](https://img.shields.io/badge/Technologies-10-08776F?style=flat-square)](#cross-technology-classification) [![Tasks: Classification + regression](https://img.shields.io/badge/Tasks-Classification%20%2B%20regression-525968?style=flat-square)](#architecture-and-training)
 
 Can a sequence model trained on one assay predict m6A sites measured by another? We test two distinct targets: **whether a site is positive** and **what fraction is modified**. The first is a classification task; the second uses observed counts to estimate a proportion.
 
